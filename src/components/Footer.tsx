@@ -17,9 +17,9 @@ export default function Footer() {
           <div>
             <h4 className="font-semibold mb-4">Resources</h4>
             <ul className="space-y-2 text-sm text-gray-300">
-              <li><a href="/guides" className="hover:text-[#FF8C42]">Guides</a></li>
-              <li><a href="/calculators" className="hover:text-[#FF8C42]">Calculators</a></li>
               <li><a href="/articles" className="hover:text-[#FF8C42]">Articles</a></li>
+              <li><a href="/quiz/business-valuation" className="hover:text-[#FF8C42]">Business Valuation</a></li>
+              <li><a href="/quiz/business-funding" className="hover:text-[#FF8C42]">Funding Options</a></li>
             </ul>
           </div>
           <div>

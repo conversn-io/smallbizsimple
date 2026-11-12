@@ -17,6 +17,13 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  // Old nav targets that never had pages — keep inbound links working.
+  async redirects() {
+    return [
+      { source: '/guides', destination: '/articles', permanent: false },
+      { source: '/calculators', destination: '/quiz/business-valuation', permanent: false },
+    ];
+  },
   // Exclude Supabase Edge Functions from Next.js build
   turbopack: {},
   webpack: (config: Record<string, unknown>) => {

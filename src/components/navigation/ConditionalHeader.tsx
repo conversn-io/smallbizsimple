@@ -15,9 +15,9 @@ export default function ConditionalHeader() {
             </a>
           </div>
           <div className="hidden md:flex space-x-8">
-            <a href="/guides" className="text-gray-700 hover:text-[#FF8C42]">Guides</a>
-            <a href="/calculators" className="text-gray-700 hover:text-[#FF8C42]">Calculators</a>
             <a href="/articles" className="text-gray-700 hover:text-[#FF8C42]">Articles</a>
+            <a href="/quiz/business-valuation" className="text-gray-700 hover:text-[#FF8C42]">Business Valuation</a>
+            <a href="/quiz/business-funding" className="text-gray-700 hover:text-[#FF8C42]">Funding Options</a>
             <a href="/quiz" className="bg-[#FF8C42] text-white px-4 py-2 rounded-md hover:bg-[#E67A3A]">
               Get Started
             </a>
