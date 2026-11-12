@@ -23,7 +23,17 @@ export async function GET(req: Request) {
       headers: { "Content-Type": "application/xml" },
     });
   }
-  return new Response(await res.text(), {
+  // WO-1485: serve-sitemap only emits article URLs — add the hub + home so
+  // the content hub itself is discoverable.
+  const origin = host === "smallbizsimple.org" ? "https://www.smallbizsimple.org" : `https://${host}`;
+  const today = new Date().toISOString().slice(0, 10);
+  const staticUrls = ["/", "/articles"]
+    .map((p) => `  <url>\n    <loc>${origin}${p === "/" ? "/" : p}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>${p === "/" ? "1.0" : "0.9"}</priority>\n  </url>`)
+    .join("\n");
+  const body = (await res.text())
+    .replace(/<urlset([^>]*)\/>/, "<urlset$1>\n</urlset>")
+    .replace("</urlset>", `${staticUrls}\n</urlset>`);
+  return new Response(body, {
     status: 200,
     headers: {
       "Content-Type": "application/xml; charset=utf-8",
